@@ -3,7 +3,6 @@
     Load:  loadstring(game:HttpGet("YOUR_RAW_URL_HERE"))()
     Toggle: RightShift
     Dependencies: WindUI (fetched at load)
-    Fork of Z1RO PREMIUM — modified for CaramelHUB.
 ]]
 
 local CHUB_VERSION = "1.0"
@@ -563,7 +562,7 @@ local function visGet(player, char)
 end
 
 -- ============================================================
--- SPINBOT
+-- SPINBOT STATE
 -- ============================================================
 local SPIN = { char = nil, toggle = nil, hum = nil, root = nil, autoRotate = nil,
                angle = 0, anchor = 0, anchorAt = 0, anchorSpeed = 0 }
