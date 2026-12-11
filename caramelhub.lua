@@ -1578,7 +1578,7 @@ local Window = WindUI:CreateWindow({
     Size     = UDim2.fromOffset(580, 460),
     Transparent = true,
     Theme = "Amber",
-    User = { Enabled = true, Anonymous = true },
+    User = { Enabled = false, Anonymous = true },
 })
 
 local Tabs = {
