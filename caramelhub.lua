@@ -1139,12 +1139,19 @@ local function silentAimPoint(origin)
 end
 
 -- ============================================================
--- HOOKS
+-- HOOKS (GunFeel)
 -- ============================================================
 local GunFeel
 pcall(function()
-    GunFeel = require(ReplicatedStorage:WaitForChild("RobRunWeapons", 10)
-        :WaitForChild("GunFeel", 10))
+    local rw = ReplicatedStorage:FindFirstChild("RobRunWeapons")
+    if rw then
+        local gf = rw:FindFirstChild("GunFeel")
+        if gf then GunFeel = require(gf) end
+    end
+    if not GunFeel then
+        local found = ReplicatedStorage:FindFirstChild("GunFeel", true)
+        if found then GunFeel = require(found) end
+    end
 end)
 
 local ORIGINAL_CAST = GunFeel and GunFeel.castPellet or nil
@@ -1906,7 +1913,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
     end
 end)
 
-WindUI:OnClose(function()
+-- Cleanup Function (Replacing OnClose)
+local function cleanup()
     RUNNING = false
     CLEANED = true
     for _, c in ipairs(CONNS) do pcall(function() c:Disconnect() end) end
@@ -1923,6 +1931,16 @@ WindUI:OnClose(function()
     for _, t in ipairs(TRACERS) do pcall(function() t.frame:Destroy() end) end
     if ESP_GUI then ESP_GUI:Destroy() end
     if TRACER_GUI then TRACER_GUI:Destroy() end
-end)
+end
+
+if type(Window.OnDestroy) == "function" then
+    Window:OnDestroy(cleanup)
+else
+    local oldDestroy = Window.Destroy
+    Window.Destroy = function(...)
+        cleanup()
+        if type(oldDestroy) == "function" then return oldDestroy(...) end
+    end
+end
 
 print(string.format("[CHUB] CaramelHUB v%s loaded", CHUB_VERSION))
